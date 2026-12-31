@@ -1,5 +1,9 @@
 # llm-eval-playground
 
+[![CI](https://github.com/Azan-Ahmed/llm-eval-playground/actions/workflows/ci.yml/badge.svg)](https://github.com/Azan-Ahmed/llm-eval-playground/actions/workflows/ci.yml)
+
+**Live demo:** _deploying — link coming soon_
+
 A local-first **LLM evaluation lab bench**: datasets × prompt templates ×
 models, graded cell by cell with live progress — then compared
 **run against run** to catch regressions when you change a prompt or swap
@@ -17,8 +21,7 @@ HTML/CSS/JS. No `npm install`, no build step, no database.
 > table; the built-in "judge" is a labelled token-overlap heuristic, not
 > a real LLM judge. See [Limitations](#honest-limitations).
 
-<!-- Screenshots: add docs/screenshot-run.png and docs/screenshot-compare.png
-     (run view + comparison view) and reference them here. -->
+![Completed run: per-model aggregates and graded cells on the Bangla+English sentiment sample (mock models)](docs/screenshot.png)
 
 ## Quickstart
 

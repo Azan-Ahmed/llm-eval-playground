@@ -1,0 +1,19 @@
+# Render Blueprint — free web service. Zero dependencies, so no build.
+# Demo runs on the built-in mock models (deterministic simulations).
+# No auth: do not configure a real OPENAI_API_KEY on a public deploy
+# unless you put access control in front of it (see README limitations).
+services:
+  - type: web
+    name: llm-eval-playground
+    env: node
+    plan: free
+    buildCommand: echo ok
+    startCommand: node src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        sync: false
+      - key: OPENAI_MODEL
+        sync: false
