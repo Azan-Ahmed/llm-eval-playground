@@ -1,0 +1,32 @@
+# Production path sketch — NOT run in the build environment for this repo
+# (no Docker was available there; the app itself needs no Docker at all).
+#
+# The zero-dependency Node app runs as-is in a plain node container.
+# The optional Postgres/Redis services document where this design scales
+# next (shared run history + a real job queue instead of the in-process
+# worker pool); the current code does not connect to them.
+services:
+  app:
+    image: node:24-alpine
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - eval-data:/app/data
+    command: node src/server.js
+    environment:
+      PORT: "4173"
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+    ports:
+      - "4173:4173"
+  # --- future scale-out (documented, not wired up) ---
+  # db:
+  #   image: postgres:16-alpine
+  #   environment: { POSTGRES_DB: evals, POSTGRES_USER: evals, POSTGRES_PASSWORD: change-me }
+  #   volumes: [eval-db:/var/lib/postgresql/data]
+  # queue:
+  #   image: redis:7-alpine
+volumes:
+  eval-data:
+  # eval-db:
