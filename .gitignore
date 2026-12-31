@@ -1,0 +1,22 @@
+node_modules/
+.env
+data/*
+!data/.gitkeep
+*.log
+.DS_Store
+
+# verification harness artifacts (never commit binaries/models)
+verify/node_modules/
+verify/.cache/
+verify/models/
+verify/postgres/data/
+
+
+
+
+
+
+
+
+
+
