@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Azan-Ahmed/llm-eval-playground/actions/workflows/ci.yml/badge.svg)](https://github.com/Azan-Ahmed/llm-eval-playground/actions/workflows/ci.yml)
 
-**Live demo:** _deploying — link coming soon_
+**Live demo:** https://llm-eval-playground.onrender.com _(free tier — first load may take ~50s to wake)_
 
 A local-first **LLM evaluation lab bench**: datasets × prompt templates ×
 models, graded cell by cell with live progress — then compared
