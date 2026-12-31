@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llm-eval-playground — evaluation lab bench</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div>
+    <p class="kicker">EVALUATION LAB BENCH · LOCAL-FIRST · ZERO DEPENDENCIES</p>
+    <h1>llm-eval-playground</h1>
+    <p class="sub">Datasets × prompt templates × models, graded cell by cell — then compared run against run to catch regressions. Mock models are deterministic <em>simulations</em>; plug in any OpenAI-compatible endpoint for real models.</p>
+  </div>
+  <div class="readout" aria-live="polite">
+    <span class="readout-label">RUN STATUS</span>
+    <span id="statusReadout" class="readout-value">idle</span>
+    <span id="progressReadout" class="readout-sub">0 / 0 cells</span>
+  </div>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="datasetH">
+    <h2 id="datasetH"><span class="step">01</span> Dataset</h2>
+    <label for="sampleSelect">Built-in sample</label>
+    <select id="sampleSelect"></select>
+    <p id="sampleDesc" class="hint"></p>
+    <label for="datasetText">…or paste / upload your own (CSV with input,expected columns, or JSON array)</label>
+    <textarea id="datasetText" rows="6" spellcheck="false" placeholder='input,expected&#10;"Great food, lovely staff",positive&#10;"Awful, dirty room",negative'></textarea>
+    <div class="row">
+      <input type="file" id="datasetFile" accept=".csv,.json,.txt" aria-label="Upload dataset file">
+      <button type="button" id="validateBtn" class="btn ghost">Validate dataset</button>
+      <span id="datasetMsg" class="hint" role="status"></span>
+    </div>
+    <div id="datasetErrors" class="errors" hidden></div>
+    <p class="hint">CSV columns: <code>input</code>, <code>expected</code>, optional <code>schema</code> (JSON) and <code>variables</code> (JSON); extra columns become template variables. JSON: <code>[{"input":…,"expected":…,"schema":{…},"variables":{…}}]</code>. Leave the box empty to use the sample above.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="promptH">
+    <h2 id="promptH"><span class="step">02</span> Prompt template</h2>
+    <label for="systemPrompt">System prompt (optional)</label>
+    <input id="systemPrompt" type="text" placeholder="You are a careful classifier.">
+    <label for="template">Template — <code>{{input}}</code> and any row variables</label>
+    <textarea id="template" rows="4" spellcheck="false"></textarea>
+    <label>Preview (first row)</label>
+    <pre id="preview" class="preview" aria-live="polite"></pre>
+    <p id="previewMsg" class="hint"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="modelsH">
+    <h2 id="modelsH"><span class="step">03</span> Models &amp; grading</h2>
+    <fieldset id="modelList"><legend>Model configs (pick several to compare)</legend></fieldset>
+    <details id="openaiConfig">
+      <summary>OpenAI-compatible endpoint config (real model)</summary>
+      <div class="grid2">
+        <label>Base URL <input id="oaBaseUrl" type="url" placeholder="https://api.openai.com/v1"></label>
+        <label>Model name <input id="oaModel" type="text" placeholder="gpt-4o-mini"></label>
+        <label>API key (per-run only, never saved) <input id="oaKey" type="password" autocomplete="off" placeholder="sk-…"></label>
+        <label>Temperature <input id="oaTemp" type="number" step="0.1" min="0" max="2" value="0"></label>
+      </div>
+      <p class="hint">The key is sent to this local server for the run and is stripped before anything is written to disk. Prefer env vars (<code>OPENAI_API_KEY</code> etc.) — see <code>.env.example</code>.</p>
+    </details>
+    <div class="grid2">
+      <label>Grader
+        <select id="graderType">
+          <option value="exact">exact match (normalized)</option>
+          <option value="contains">contains expected</option>
+          <option value="regex">regex (pattern = expected, or below)</option>
+          <option value="numeric">numeric tolerance</option>
+          <option value="json-schema">JSON-schema validity (per-row schema)</option>
+          <option value="judge">judge heuristic (mock, token-overlap F1)</option>
+        </select>
+      </label>
+      <label>Regex pattern / tolerance / judge threshold
+        <input id="graderParam" type="text" placeholder="optional">
+      </label>
+      <label>Concurrency <input id="concurrency" type="number" min="1" max="32" value="4"></label>
+      <label>Max retries <input id="maxRetries" type="number" min="0" max="5" value="2"></label>
+      <label>Per-request timeout (ms) <input id="timeoutMs" type="number" min="50" step="50" value="5000"></label>
+      <label>Run name <input id="runName" type="text" placeholder="e.g. prompt v2 — stricter wording"></label>
+    </div>
+    <div class="row actions">
+      <button type="button" id="runBtn" class="btn primary">▶ Run evaluation</button>
+      <button type="button" id="cancelBtn" class="btn danger" disabled>Cancel run</button>
+      <span id="runMsg" class="hint" role="status"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="resultsH">
+    <h2 id="resultsH"><span class="step">04</span> Results</h2>
+    <div id="aggregates" class="agg-grid"><p class="hint">No run yet. Aggregates (accuracy, latency, estimated cost, schema-valid rate) appear here.</p></div>
+    <div class="table-wrap">
+      <table id="cellsTable">
+        <caption class="hint">One row per dataset row × model. Select a row to see the expected-vs-actual word diff.</caption>
+        <thead><tr><th>#</th><th>Model</th><th>Input</th><th>Expected</th><th>Output</th><th>Verdict</th><th>Latency</th><th>Tokens*</th><th>Cost*</th><th>Tries</th></tr></thead>
+        <tbody id="cellsBody"></tbody>
+      </table>
+    </div>
+    <p class="hint">* Token counts are estimates (~4 chars/token) unless the provider returns usage; cost uses the configurable price table in <code>src/models.js</code>.</p>
+    <div id="cellDetail" class="detail" hidden>
+      <h3>Cell detail</h3>
+      <p id="detailMeta" class="hint"></p>
+      <p class="hint">Word diff — <span class="diff-remove">only in expected</span> · <span class="diff-add">only in actual</span></p>
+      <p id="detailDiff" class="diff"></p>
+      <p id="detailGrader" class="hint"></p>
+    </div>
+    <div class="row" id="exportRow" hidden>
+      <a id="exportCsv" class="btn ghost" href="#">Export CSV</a>
+      <a id="exportJson" class="btn ghost" href="#">Export JSON</a>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="compareH">
+    <h2 id="compareH"><span class="step">05</span> Run history &amp; regression comparison</h2>
+    <p class="hint">The headline workflow: change the prompt or model, run again, then diff the two runs cell by cell — improved, regressed, unchanged.</p>
+    <div class="grid2">
+      <label>Baseline run (A) <select id="compareA"></select></label>
+      <label>New run (B) <select id="compareB"></select></label>
+    </div>
+    <div class="row">
+      <button type="button" id="compareBtn" class="btn primary">Compare A → B</button>
+      <button type="button" id="refreshHistory" class="btn ghost">Refresh history</button>
+      <span id="compareMsg" class="hint" role="status"></span>
+    </div>
+    <div id="compareOut"></div>
+    <h3>History</h3>
+    <ul id="historyList" class="history"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Built by Tafsirul Ahmed Azan (RUET CSE) · Runs persist under <code>data/</code> (gitignored) · Honest limits: mock models are simulations, cost is an estimate, the judge is a heuristic — see README.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
