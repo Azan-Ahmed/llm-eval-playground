@@ -1,0 +1,16 @@
+{
+  "name": "llm-eval-playground-verify",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Alternative-verification harness: real local LLM + real Postgres. NOT part of the zero-dependency main app.",
+  "type": "module",
+  "scripts": {
+    "verify:model": "node local-model/run-eval.mjs",
+    "verify:postgres": "node postgres/run-postgres.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.4.0",
+    "embedded-postgres": "17.12.0-beta.19",
+    "pg": "^8.23.1"
+  }
+}
