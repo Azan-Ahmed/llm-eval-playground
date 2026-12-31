@@ -1,0 +1,55 @@
+{
+  "version": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "sqlAggregates": [
+    {
+      "run_id": "verify-run-a",
+      "model_id": "mock-fast",
+      "cells": 8,
+      "passed": 4,
+      "accuracy": "0.50000000000000000000",
+      "avg_latency_ms": "1.5000000000000000",
+      "total_cost_usd": 0.0000584
+    },
+    {
+      "run_id": "verify-run-a",
+      "model_id": "mock-smart",
+      "cells": 8,
+      "passed": 8,
+      "accuracy": "1.00000000000000000000",
+      "avg_latency_ms": "1.5000000000000000",
+      "total_cost_usd": 0.000616
+    },
+    {
+      "run_id": "verify-run-b",
+      "model_id": "mock-fast",
+      "cells": 8,
+      "passed": 0,
+      "accuracy": "0.00000000000000000000",
+      "avg_latency_ms": "1.2500000000000000",
+      "total_cost_usd": 0.00003440000000000001
+    },
+    {
+      "run_id": "verify-run-b",
+      "model_id": "mock-smart",
+      "cells": 8,
+      "passed": 0,
+      "accuracy": "0.00000000000000000000",
+      "avg_latency_ms": "1.2500000000000000",
+      "total_cost_usd": 0.00039200000000000004
+    }
+  ],
+  "sqlComparison": {
+    "improved": 0,
+    "regressed": 12,
+    "unchanged": 4
+  },
+  "jsComparison": {
+    "improved": 0,
+    "regressed": 12,
+    "unchanged": 4,
+    "added": 0,
+    "removed": 0
+  },
+  "match": true,
+  "verifiedAt": "2026-12-31T04:43:11.474Z"
+}
