@@ -1,0 +1,234 @@
+{
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+  "dtype": "q4",
+  "startedAt": "2026-12-31T04:42:35.263Z",
+  "loadMs": 678057,
+  "cacheBytes": 793197263,
+  "streaming": {
+    "ttftMs": 1005,
+    "totalMs": 12910,
+    "completionTokens": 48,
+    "tokensPerSec": 3.72,
+    "sample": "Rajshahi in Bangladesh is known for its rich culinary tradition and the famous dish of \"mango chowk,\" which involves marinating mangoes in a sweetened milk-based sauce before being fried and served with rice. This dish"
+  },
+  "classification": {
+    "runId": "run-myb3a2lq-d7af92",
+    "aggregates": {
+      "mock-smart": {
+        "modelId": "mock-smart",
+        "cells": 8,
+        "passed": 8,
+        "errors": 0,
+        "accuracy": 1,
+        "avgScore": 1,
+        "avgLatencyMs": 72.5,
+        "totalCostUsd": 0.000616,
+        "totalInputTokens": 260,
+        "totalOutputTokens": 16,
+        "schemaValidRate": null
+      },
+      "openai-compatible": {
+        "modelId": "openai-compatible",
+        "cells": 8,
+        "passed": 5,
+        "errors": 0,
+        "accuracy": 0.625,
+        "avgScore": 0.625,
+        "avgLatencyMs": 1510.75,
+        "totalCostUsd": 0,
+        "totalInputTokens": 260,
+        "totalOutputTokens": 8,
+        "schemaValidRate": null
+      }
+    },
+    "realCells": [
+      {
+        "input": "The food was amazing and the service was wonderful!",
+        "expected": "positive",
+        "output": "Positive",
+        "pass": true,
+        "latencyMs": 1276,
+        "inputTokens": 34,
+        "outputTokens": 1
+      },
+      {
+        "input": "Terrible experience, the room was dirty and staff were rude.",
+        "expected": "negative",
+        "output": "Negative",
+        "pass": true,
+        "latencyMs": 1607,
+        "inputTokens": 37,
+        "outputTokens": 1
+      },
+      {
+        "input": "খাবারটা খুব ভালো ছিল, আমি খুব খুশি।",
+        "expected": "positive",
+        "output": "Neutral",
+        "pass": false,
+        "latencyMs": 1808,
+        "inputTokens": 30,
+        "outputTokens": 1
+      },
+      {
+        "input": "সার্ভিসটা খুব খারাপ, একদম হতাশ।",
+        "expected": "negative",
+        "output": "Neutral",
+        "pass": false,
+        "latencyMs": 2014,
+        "inputTokens": 29,
+        "outputTokens": 1
+      },
+      {
+        "input": "The meeting is scheduled for Tuesday at 10am.",
+        "expected": "neutral",
+        "output": "Positive",
+        "pass": false,
+        "latencyMs": 1725,
+        "inputTokens": 33,
+        "outputTokens": 1
+      },
+      {
+        "input": "আজ আবহাওয়া মোটামুটি, বৃষ্টি হতে পারে।",
+        "expected": "neutral",
+        "output": "Neutral",
+        "pass": true,
+        "latencyMs": 1586,
+        "inputTokens": 31,
+        "outputTokens": 1
+      },
+      {
+        "input": "I love this phone, the camera is excellent.",
+        "expected": "positive",
+        "output": "Positive",
+        "pass": true,
+        "latencyMs": 1077,
+        "inputTokens": 32,
+        "outputTokens": 1
+      },
+      {
+        "input": "Worst purchase ever, it broke in one day. Awful.",
+        "expected": "negative",
+        "output": "Negative",
+        "pass": true,
+        "latencyMs": 993,
+        "inputTokens": 34,
+        "outputTokens": 1
+      }
+    ]
+  },
+  "extraction": {
+    "runId": "run-myb3acha-b32a96",
+    "aggregates": {
+      "mock-json": {
+        "modelId": "mock-json",
+        "cells": 4,
+        "passed": 4,
+        "errors": 0,
+        "accuracy": 1,
+        "avgScore": 1,
+        "avgLatencyMs": 51,
+        "totalCostUsd": 0.000272,
+        "totalInputTokens": 125,
+        "totalOutputTokens": 49,
+        "schemaValidRate": 1
+      },
+      "openai-compatible": {
+        "modelId": "openai-compatible",
+        "cells": 4,
+        "passed": 4,
+        "errors": 0,
+        "accuracy": 1,
+        "avgScore": 1,
+        "avgLatencyMs": 8490.25,
+        "totalCostUsd": 0,
+        "totalInputTokens": 125,
+        "totalOutputTokens": 118,
+        "schemaValidRate": 1
+      }
+    },
+    "realCells": [
+      {
+        "input": "Rahim Uddin, age 24, lives in Dhaka.",
+        "output": "{\n  \"name\": \"Rahim Uddin\",\n  \"age\": 24,\n  \"city\": \"Dhaka\"\n}",
+        "pass": true,
+        "schemaValid": true,
+        "detail": "valid against schema",
+        "latencyMs": 9167
+      },
+      {
+        "input": "Fatema Begum is 31 years old and lives in Rajshahi.",
+        "output": "{\n    \"name\": \"Fatema Begum\",\n    \"age\": 31,\n    \"city\": \"Rajshahi\"\n}",
+        "pass": true,
+        "schemaValid": true,
+        "detail": "valid against schema",
+        "latencyMs": 7981
+      },
+      {
+        "input": "Karim, 19, from Chattogram, is a student.",
+        "output": "{\n    \"name\": \"Karim\",\n    \"age\": 19,\n    \"city\": \"Chattogram\"\n}",
+        "pass": true,
+        "schemaValid": true,
+        "detail": "valid against schema",
+        "latencyMs": 7902
+      },
+      {
+        "input": "Nusrat Jahan, age 27, lives in Khulna.",
+        "output": "{\n  \"name\": \"Nusrat Jahan\",\n  \"age\": 27,\n  \"city\": \"Khulna\"\n}",
+        "pass": true,
+        "schemaValid": true,
+        "detail": "valid against schema",
+        "latencyMs": 8911
+      }
+    ]
+  },
+  "promptChangeComparison": {
+    "summary": {
+      "improved": 1,
+      "regressed": 0,
+      "unchanged": 15,
+      "added": 0,
+      "removed": 0
+    },
+    "modelDeltas": {
+      "mock-smart": {
+        "accuracyDelta": 0,
+        "avgLatencyDeltaMs": 3.25,
+        "totalCostDeltaUsd": 0.00013999999999999993
+      },
+      "openai-compatible": {
+        "accuracyDelta": 0.125,
+        "avgLatencyDeltaMs": 1834.25,
+        "totalCostDeltaUsd": 0
+      }
+    },
+    "v2Aggregates": {
+      "mock-smart": {
+        "modelId": "mock-smart",
+        "cells": 8,
+        "passed": 8,
+        "errors": 0,
+        "accuracy": 1,
+        "avgScore": 1,
+        "avgLatencyMs": 75.75,
+        "totalCostUsd": 0.0007559999999999999,
+        "totalInputTokens": 330,
+        "totalOutputTokens": 16,
+        "schemaValidRate": null
+      },
+      "openai-compatible": {
+        "modelId": "openai-compatible",
+        "cells": 8,
+        "passed": 6,
+        "errors": 0,
+        "accuracy": 0.75,
+        "avgScore": 0.75,
+        "avgLatencyMs": 3345,
+        "totalCostUsd": 0,
+        "totalInputTokens": 330,
+        "totalOutputTokens": 8,
+        "schemaValidRate": null
+      }
+    }
+  },
+  "rssMiB": 1776
+}
